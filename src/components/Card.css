@@ -1,0 +1,86 @@
+.card {
+  width: var(--card-width);
+  height: var(--card-height);
+  border-radius: 8px;
+  flex-shrink: 0;
+  position: relative;
+  user-select: none;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.card--back {
+  background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #1e3a5f 100%);
+  border: 2px solid #3d6a9e;
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.08),
+    0 2px 8px rgba(0, 0, 0, 0.35);
+  cursor: default;
+}
+
+.card--back::after {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 2px dashed rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+}
+
+.card--face {
+  background: #faf9f6;
+  border: 1px solid #c8c4bc;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  cursor: grab;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card--face:active {
+  cursor: grabbing;
+}
+
+.card--red {
+  color: #c41e3a;
+}
+
+.card--black {
+  color: #1a1a2e;
+}
+
+.card--selected {
+  box-shadow:
+    0 0 0 2px #4f9cf9,
+    0 4px 16px rgba(79, 156, 249, 0.45);
+  transform: translateY(-2px);
+}
+
+.card__corner {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+  gap: 1px;
+}
+
+.card__corner--tl {
+  top: 5px;
+  left: 6px;
+}
+
+.card__corner--br {
+  bottom: 5px;
+  right: 6px;
+  transform: rotate(180deg);
+}
+
+.card__suit {
+  font-size: 0.85rem;
+}
+
+.card__center {
+  font-size: 2rem;
+  opacity: 0.9;
+}

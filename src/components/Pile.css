@@ -1,0 +1,49 @@
+.pile {
+  position: relative;
+  width: var(--card-width);
+  min-height: var(--card-height);
+}
+
+.pile--tableau {
+  min-height: calc(var(--card-height) + 6 * var(--tableau-offset));
+}
+
+.pile__slot {
+  width: var(--card-width);
+  height: var(--card-height);
+  border-radius: 8px;
+  border: 2px dashed rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pile__hint {
+  font-size: 0.65rem;
+  color: rgba(255, 255, 255, 0.25);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.pile__card-wrap {
+  position: absolute;
+  left: 0;
+}
+
+.pile--stock {
+  cursor: pointer;
+}
+
+.pile--stock:hover .card--back {
+  filter: brightness(1.08);
+}
+
+.pile__stock-count {
+  position: absolute;
+  bottom: 4px;
+  right: 6px;
+  font-size: 0.65rem;
+  color: rgba(255, 255, 255, 0.5);
+  pointer-events: none;
+}

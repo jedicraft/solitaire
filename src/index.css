@@ -1,0 +1,43 @@
+:root {
+  --card-width: 72px;
+  --card-height: 100px;
+  --tableau-offset: 28px;
+  font-family:
+    'Segoe UI',
+    system-ui,
+    -apple-system,
+    sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #e8f0f8;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 120% 80% at 50% -20%, #2a4a6e 0%, transparent 50%),
+    linear-gradient(160deg, #0f1c2e 0%, #162536 40%, #1a2f42 100%);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+@media (max-width: 720px) {
+  :root {
+    --card-width: 44px;
+    --card-height: 62px;
+    --tableau-offset: 18px;
+  }
+}
