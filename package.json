@@ -1,12 +1,18 @@
 {
   "name": "solitaire",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "npm run build:prod",
+    "build:prod": "tsc -b && vite build",
+    "typecheck": "tsc -b --noEmit",
     "lint": "eslint .",
+    "lint:ci": "eslint . --max-warnings 0",
+    "audit:ci": "npm audit --audit-level=high",
+    "test:ci": "npm run typecheck && npm run lint:ci && npm run audit:ci",
+    "ci:validate": "bash scripts/ci/validate.sh",
     "preview": "vite preview"
   },
   "dependencies": {
